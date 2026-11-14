@@ -1,11 +1,10 @@
-name: Deploy GitHub Pages
+name: Deploy Asal Invitation
 
 on:
   push:
     branches: [main]
     paths:
       - "asal-invitation/**"
-      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -21,21 +20,15 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Enable and configure GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
-      - name: Upload website files
+      - name: Upload Asal invitation site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: asal-invitation
 
       - name: Deploy to GitHub Pages
         id: deployment
